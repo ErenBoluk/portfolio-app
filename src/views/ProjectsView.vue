@@ -88,13 +88,13 @@ const filterProjects = (category: string) => {
 </script>
 
 <template>
-  <div>
+  <div class="dark-gradient min-h-screen textured-bg">
     <Header />
     <main class="pt-24 pb-20">
       <div class="container mx-auto px-6">
         <div class="text-center mb-16">
-          <h1 class="text-4xl font-bold mb-4">{{ t('projects.title') }}</h1>
-          <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+          <h1 class="text-4xl font-bold heading-primary mb-4">My Projects</h1>
+          <p class="text-muted max-w-2xl mx-auto">
             Explore my portfolio of projects and see what I've been working on
           </p>
         </div>
@@ -104,27 +104,27 @@ const filterProjects = (category: string) => {
           <div class="flex flex-wrap gap-2">
             <button 
               @click="filterProjects('all')" 
-              :class="['px-4 py-2 rounded-lg transition-colors', activeFilter === 'all' ? 'bg-primary-600 text-white' : 'bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600']"
+              :class="['px-4 py-2 rounded-lg transition-colors', activeFilter === 'all' ? 'btn-primary' : 'btn-secondary']"
             >
-              {{ t('projects.all') }}
+              All
             </button>
             <button 
               @click="filterProjects('web')" 
-              :class="['px-4 py-2 rounded-lg transition-colors', activeFilter === 'web' ? 'bg-primary-600 text-white' : 'bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600']"
+              :class="['px-4 py-2 rounded-lg transition-colors', activeFilter === 'web' ? 'btn-primary' : 'btn-secondary']"
             >
-              {{ t('projects.web') }}
+              Web Apps
             </button>
             <button 
               @click="filterProjects('mobile')" 
-              :class="['px-4 py-2 rounded-lg transition-colors', activeFilter === 'mobile' ? 'bg-primary-600 text-white' : 'bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600']"
+              :class="['px-4 py-2 rounded-lg transition-colors', activeFilter === 'mobile' ? 'btn-primary' : 'btn-secondary']"
             >
-              {{ t('projects.mobile') }}
+              Mobile Apps
             </button>
             <button 
               @click="filterProjects('backend')" 
-              :class="['px-4 py-2 rounded-lg transition-colors', activeFilter === 'backend' ? 'bg-primary-600 text-white' : 'bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600']"
+              :class="['px-4 py-2 rounded-lg transition-colors', activeFilter === 'backend' ? 'btn-primary' : 'btn-secondary']"
             >
-              {{ t('projects.backend') }}
+              Backend
             </button>
           </div>
           
@@ -132,10 +132,10 @@ const filterProjects = (category: string) => {
             <input 
               v-model="searchQuery"
               type="text" 
-              :placeholder="t('projects.search')" 
-              class="w-full md:w-64 pl-10 pr-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+              placeholder="Search projects..." 
+              class="form-input w-full md:w-64 pl-10 pr-4 py-2"
             >
-            <ion-icon name="search-outline" class="absolute left-3 top-2.5 text-gray-400"></ion-icon>
+            <ion-icon name="search-outline" class="absolute left-3 top-2.5 text-muted"></ion-icon>
           </div>
         </div>
         
@@ -144,22 +144,22 @@ const filterProjects = (category: string) => {
           <div 
             v-for="project in filteredProjects" 
             :key="project.id" 
-            class="project-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg transition-all duration-300"
+            class="project-card hover-lift"
           >
-            <div class="h-48 bg-gray-200 border-2 border-dashed"></div>
+            <div class="h-48 bg-[#111111] border border-[#2d2d2d] rounded-t-2xl"></div>
             <div class="p-6">
               <div class="flex justify-between items-start mb-4">
-                <h3 class="text-xl font-bold">{{ project.title }}</h3>
-                <span class="text-xs bg-primary-100 dark:bg-primary-900/30 text-primary-800 dark:text-primary-200 px-2 py-1 rounded capitalize">
+                <h3 class="text-xl font-bold heading-secondary">{{ project.title }}</h3>
+                <span class="text-xs bg-[#111111] text-muted px-2 py-1 rounded capitalize border border-[#2d2d2d]">
                   {{ project.category }}
                 </span>
               </div>
-              <p class="text-gray-600 dark:text-gray-300 mb-4">{{ project.description }}</p>
+              <p class="text-muted mb-4">{{ project.description }}</p>
               <div class="flex flex-wrap gap-2 mb-6">
                 <span 
                   v-for="tech in project.technologies" 
                   :key="tech" 
-                  class="text-xs bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-2 py-1 rounded"
+                  class="text-xs bg-[#111111] text-muted px-2 py-1 rounded border border-[#2d2d2d]"
                 >
                   {{ tech }}
                 </span>
@@ -167,14 +167,14 @@ const filterProjects = (category: string) => {
               <div class="flex justify-between">
                 <a 
                   href="#" 
-                  class="text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-300 font-medium flex items-center"
+                  class="text-[#e2e8f0] hover:text-white font-medium flex items-center"
                 >
                   GitHub
                   <ion-icon name="logo-github" class="ml-2"></ion-icon>
                 </a>
                 <a 
                   href="#" 
-                  class="text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-300 font-medium flex items-center"
+                  class="text-[#e2e8f0] hover:text-white font-medium flex items-center"
                 >
                   Demo
                   <ion-icon name="open-outline" class="ml-2"></ion-icon>
@@ -186,9 +186,9 @@ const filterProjects = (category: string) => {
         
         <!-- No projects message -->
         <div v-if="filteredProjects.length === 0" class="text-center py-20">
-          <ion-icon name="folder-open-outline" class="text-5xl text-gray-400 mb-4"></ion-icon>
-          <h3 class="text-2xl font-bold mb-2">No projects found</h3>
-          <p class="text-gray-600 dark:text-gray-300">Try adjusting your search or filter criteria</p>
+          <ion-icon name="folder-open-outline" class="text-5xl text-muted mb-4"></ion-icon>
+          <h3 class="text-2xl font-bold heading-secondary mb-2">No projects found</h3>
+          <p class="text-muted">Try adjusting your search or filter criteria</p>
         </div>
       </div>
     </main>

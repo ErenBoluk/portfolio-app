@@ -1,0 +1,88 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "about": "Acerca de",
+    "projects": "Proyectos",
+    "services": "Servicios",
+    "blog": "Blog",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "title": "Bienvenido a Mi Portafolio",
+    "subtitle": "Creo experiencias digitales increíbles",
+    "cta": "Ponte en Contacto",
+    "scroll": "Desplázate para explorar"
+  },
+  "about": {
+    "title": "Acerca de Mí",
+    "bio": "Soy un desarrollador de software apasionado con experiencia en la creación de aplicaciones web modernas. Con más de 5 años de experiencia, me especializo en tecnologías Vue.js, React y Node.js.",
+    "skillsTitle": "Mis Habilidades",
+    "experienceTitle": "Experiencia",
+    "educationTitle": "Educación",
+    "resume": "Descargar Currículum",
+    "years": "Años de Experiencia",
+    "projects": "Proyectos Completados",
+    "clients": "Clientes Satisfechos"
+  },
+  "projects": {
+    "title": "Mis Proyectos",
+    "all": "Todos",
+    "web": "Aplicaciones Web",
+    "mobile": "Aplicaciones Móviles",
+    "backend": "Backend",
+    "search": "Buscar proyectos...",
+    "view": "Ver Proyecto"
+  },
+  "services": {
+    "title": "Mis Servicios",
+    "web": {
+      "title": "Desarrollo Web",
+      "description": "Creación de sitios web responsivos y modernos utilizando las últimas tecnologias."
+    },
+    "mobile": {
+      "title": "Desarrollo Móvil",
+      "description": "Desarrollo de aplicaciones móviles multiplataforma con interfaces de usuario intuitivas."
+    },
+    "ui": {
+      "title": "Diseño UI/UX",
+      "description": "Diseño de interfaces hermosas y fáciles de usar que mejoran la experiencia del usuario."
+    },
+    "consultation": {
+      "title": "Consultoría Tecnológica",
+      "description": "Asesoramiento experto en elecciones tecnológicas y estrategias de implementación."
+    },
+    "pricing": {
+      "title": "Planes de Precios",
+      "basic": "Básico",
+      "pro": "Profesional",
+      "enterprise": "Empresa"
+    }
+  },
+  "blog": {
+    "title": "Últimas Publicaciones del Blog",
+    "read": "Leer Más",
+    "search": "Buscar publicaciones...",
+    "category": "Categoría",
+    "all": "Todas las Publicaciones"
+  },
+  "contact": {
+    "title": "Ponte en Contacto",
+    "name": "Tu Nombre",
+    "email": "Tu Correo Electrónico",
+    "subject": "Asunto",
+    "message": "Tu Mensaje",
+    "send": "Enviar Mensaje",
+    "info": "Información de Contacto",
+    "address": "123 Calle del Desarrollador, Ciudad Tecnológica",
+    "phone": "+34 (555) 123-4567",
+    "emailLabel": "contacto@mail.com",
+    "social": "Sígueme"
+  },
+  "forms": {
+    "validation": {
+      "required": "Este campo es obligatorio",
+      "email": "Por favor, introduce un correo electrónico válido",
+      "minLength": "Se requieren mínimo {count} caracteres"
+    }
+  }
+}

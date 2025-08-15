@@ -1,0 +1,88 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "services": "Services",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Welcome to My Portfolio",
+    "subtitle": "I create amazing digital experiences",
+    "cta": "Get In Touch",
+    "scroll": "Scroll to explore"
+  },
+  "about": {
+    "title": "About Me",
+    "bio": "I'm a passionate software developer with expertise in creating modern web applications. With over 5 years of experience, I specialize in Vue.js, React, and Node.js technologies.",
+    "skillsTitle": "My Skills",
+    "experienceTitle": "Experience",
+    "educationTitle": "Education",
+    "resume": "Download Resume",
+    "years": "Years of Experience",
+    "projects": "Projects Completed",
+    "clients": "Happy Clients"
+  },
+  "projects": {
+    "title": "My Projects",
+    "all": "All",
+    "web": "Web Apps",
+    "mobile": "Mobile Apps",
+    "backend": "Backend",
+    "search": "Search projects...",
+    "view": "View Project"
+  },
+  "services": {
+    "title": "My Services",
+    "web": {
+      "title": "Web Development",
+      "description": "Creating responsive and modern websites using the latest technologies."
+    },
+    "mobile": {
+      "title": "Mobile Development",
+      "description": "Building cross-platform mobile applications with intuitive user interfaces."
+    },
+    "ui": {
+      "title": "UI/UX Design",
+      "description": "Designing beautiful and user-friendly interfaces that enhance user experience."
+    },
+    "consultation": {
+      "title": "Tech Consultation",
+      "description": "Providing expert advice on technology choices and implementation strategies."
+    },
+    "pricing": {
+      "title": "Pricing Plans",
+      "basic": "Basic",
+      "pro": "Professional",
+      "enterprise": "Enterprise"
+    }
+  },
+  "blog": {
+    "title": "Latest Blog Posts",
+    "read": "Read More",
+    "search": "Search posts...",
+    "category": "Category",
+    "all": "All Posts"
+  },
+  "contact": {
+    "title": "Get In Touch",
+    "name": "Your Name",
+    "email": "Your Email",
+    "subject": "Subject",
+    "message": "Your Message",
+    "send": "Send Message",
+    "info": "Contact Information",
+    "address": "123 Developer Street, Tech City",
+    "phone": "+1 (555) 123-4567",
+    "emailLabel": "contact@mail.com",
+    "social": "Follow Me"
+  },
+  "forms": {
+    "validation": {
+      "required": "This field is required",
+      "email": "Please enter a valid email",
+      "minLength": "Minimum {count} characters required"
+    }
+  }
+}

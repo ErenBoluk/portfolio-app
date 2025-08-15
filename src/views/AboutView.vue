@@ -52,13 +52,13 @@ const education = ref([
 </script>
 
 <template>
-  <div>
+  <div class="dark-gradient min-h-screen textured-bg">
     <Header />
     <main class="pt-24 pb-20">
       <div class="container mx-auto px-6">
         <div class="text-center mb-16">
-          <h1 class="text-4xl font-bold mb-4">{{ t('about.title') }}</h1>
-          <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+          <h1 class="text-4xl font-bold heading-primary mb-4">About Me</h1>
+          <p class="text-muted max-w-2xl mx-auto">
             Learn more about my background, skills, and experience
           </p>
         </div>
@@ -66,41 +66,41 @@ const education = ref([
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
           <!-- Left Column -->
           <div class="lg:col-span-2">
-            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 mb-8">
-              <h2 class="text-2xl font-bold mb-6">John Doe</h2>
-              <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-96 mb-6" />
-              <p class="text-gray-600 dark:text-gray-300 mb-6">
-                {{ t('about.bio') }}
+            <div class="glass-effect p-8 mb-8">
+              <h2 class="text-2xl font-bold heading-secondary mb-6">John Doe</h2>
+              <div class="bg-[#111111] border border-[#2d2d2d] rounded-2xl w-full h-96 mb-6" />
+              <p class="text-muted mb-6">
+                I'm a passionate software developer with expertise in creating modern web applications. With over 5 years of experience, I specialize in Vue.js, React, and Node.js technologies.
               </p>
               <a 
                 href="#" 
-                class="inline-flex items-center bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-6 rounded-lg transition-colors"
+                class="inline-flex items-center btn-primary py-2 px-6 rounded-lg"
               >
                 <ion-icon name="download-outline" class="mr-2"></ion-icon>
-                {{ t('about.resume') }}
+                Download Resume
               </a>
             </div>
             
             <!-- Experience -->
-            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 mb-8">
-              <h2 class="text-2xl font-bold mb-6">{{ t('about.experienceTitle') }}</h2>
+            <div class="glass-effect p-8 mb-8">
+              <h2 class="text-2xl font-bold heading-secondary mb-6">Experience</h2>
               <div class="space-y-8">
-                <div v-for="exp in experience" :key="exp.id" class="border-l-4 border-primary-500 pl-6 py-2">
-                  <h3 class="text-xl font-bold">{{ exp.role }}</h3>
-                  <p class="text-primary-600 dark:text-primary-400">{{ exp.company }} | {{ exp.period }}</p>
-                  <p class="text-gray-600 dark:text-gray-300 mt-2">{{ exp.description }}</p>
+                <div v-for="exp in experience" :key="exp.id" class="border-l-4 border-[#3a3a3a] pl-6 py-2">
+                  <h3 class="text-xl font-bold heading-secondary">{{ exp.role }}</h3>
+                  <p class="text-[#94a3b8]">{{ exp.company }} | {{ exp.period }}</p>
+                  <p class="text-muted mt-2">{{ exp.description }}</p>
                 </div>
               </div>
             </div>
             
             <!-- Education -->
-            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8">
-              <h2 class="text-2xl font-bold mb-6">{{ t('about.educationTitle') }}</h2>
+            <div class="glass-effect p-8">
+              <h2 class="text-2xl font-bold heading-secondary mb-6">Education</h2>
               <div class="space-y-8">
-                <div v-for="edu in education" :key="edu.id" class="border-l-4 border-primary-500 pl-6 py-2">
-                  <h3 class="text-xl font-bold">{{ edu.degree }}</h3>
-                  <p class="text-primary-600 dark:text-primary-400">{{ edu.institution }} | {{ edu.period }}</p>
-                  <p class="text-gray-600 dark:text-gray-300 mt-2">{{ edu.description }}</p>
+                <div v-for="edu in education" :key="edu.id" class="border-l-4 border-[#3a3a3a] pl-6 py-2">
+                  <h3 class="text-xl font-bold heading-secondary">{{ edu.degree }}</h3>
+                  <p class="text-[#94a3b8]">{{ edu.institution }} | {{ edu.period }}</p>
+                  <p class="text-muted mt-2">{{ edu.description }}</p>
                 </div>
               </div>
             </div>
@@ -109,17 +109,17 @@ const education = ref([
           <!-- Right Column -->
           <div>
             <!-- Skills -->
-            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 mb-8">
-              <h2 class="text-2xl font-bold mb-6">{{ t('about.skillsTitle') }}</h2>
+            <div class="glass-effect p-8 mb-8">
+              <h2 class="text-2xl font-bold heading-secondary mb-6">My Skills</h2>
               <div class="space-y-6">
                 <div v-for="skill in skills" :key="skill.name">
                   <div class="flex justify-between mb-2">
-                    <span>{{ skill.name }}</span>
-                    <span>{{ skill.level }}%</span>
+                    <span class="heading-secondary">{{ skill.name }}</span>
+                    <span class="text-muted">{{ skill.level }}%</span>
                   </div>
-                  <div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full">
+                  <div class="skill-bar">
                     <div 
-                      class="h-full bg-primary-600 rounded-full" 
+                      class="skill-level" 
                       :style="{ width: skill.level + '%' }"
                     ></div>
                   </div>
@@ -128,24 +128,24 @@ const education = ref([
             </div>
             
             <!-- Stats -->
-            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8">
-              <h2 class="text-2xl font-bold mb-6">Stats</h2>
+            <div class="glass-effect p-8">
+              <h2 class="text-2xl font-bold heading-secondary mb-6">Stats</h2>
               <div class="grid grid-cols-2 gap-6">
-                <div class="text-center p-4 bg-primary-50 dark:bg-primary-900/30 rounded-lg">
-                  <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">5+</div>
-                  <div class="text-gray-600 dark:text-gray-300">{{ t('about.years') }}</div>
+                <div class="text-center p-4 bg-[#111111] rounded-lg border border-[#2d2d2d]">
+                  <div class="text-3xl font-bold heading-primary">5+</div>
+                  <div class="text-muted">Years of Experience</div>
                 </div>
-                <div class="text-center p-4 bg-primary-50 dark:bg-primary-900/30 rounded-lg">
-                  <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">50+</div>
-                  <div class="text-gray-600 dark:text-gray-300">{{ t('about.projects') }}</div>
+                <div class="text-center p-4 bg-[#111111] rounded-lg border border-[#2d2d2d]">
+                  <div class="text-3xl font-bold heading-primary">50+</div>
+                  <div class="text-muted">Projects Completed</div>
                 </div>
-                <div class="text-center p-4 bg-primary-50 dark:bg-primary-900/30 rounded-lg">
-                  <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">30+</div>
-                  <div class="text-gray-600 dark:text-gray-300">{{ t('about.clients') }}</div>
+                <div class="text-center p-4 bg-[#111111] rounded-lg border border-[#2d2d2d]">
+                  <div class="text-3xl font-bold heading-primary">30+</div>
+                  <div class="text-muted">Happy Clients</div>
                 </div>
-                <div class="text-center p-4 bg-primary-50 dark:bg-primary-900/30 rounded-lg">
-                  <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">100%</div>
-                  <div class="text-gray-600 dark:text-gray-300">Satisfaction</div>
+                <div class="text-center p-4 bg-[#111111] rounded-lg border border-[#2d2d2d]">
+                  <div class="text-3xl font-bold heading-primary">100%</div>
+                  <div class="text-muted">Satisfaction</div>
                 </div>
               </div>
             </div>

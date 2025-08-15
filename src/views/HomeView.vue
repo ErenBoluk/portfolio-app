@@ -36,77 +36,77 @@ const projects = ref([
 </script>
 
 <template>
-  <div>
+  <div class="dark-gradient min-h-screen textured-bg">
     <Header />
     <main class="pt-20">
       <!-- Hero Section -->
       <section class="min-h-screen flex items-center">
         <div class="container mx-auto px-6 py-20">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div class="fade-in">
-              <h1 class="text-4xl md:text-6xl font-bold mb-6">
-                {{ t('hero.title') }}
+            <div class="slide-in-left">
+              <h1 class="text-4xl md:text-5xl font-bold heading-primary mb-6">
+                Welcome to My Portfolio
               </h1>
-              <p class="text-xl text-gray-600 dark:text-gray-300 mb-8">
-                {{ t('hero.subtitle') }}
+              <p class="text-xl text-muted mb-8">
+                I create amazing digital experiences
               </p>
               <div class="flex flex-wrap gap-4">
                 <router-link 
                   to="/contact" 
-                  class="bg-primary-600 hover:bg-primary-700 text-white font-medium py-3 px-8 rounded-lg transition-colors duration-300 transform hover:-translate-y-1"
+                  class="btn-primary py-3 px-8 rounded-lg transition-all duration-300"
                 >
-                  {{ t('hero.cta') }}
+                  Get In Touch
                 </router-link>
                 <router-link 
                   to="/projects" 
-                  class="bg-white dark:bg-gray-800 border border-primary-600 text-primary-600 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-gray-700 font-medium py-3 px-8 rounded-lg transition-colors duration-300"
+                  class="btn-secondary py-3 px-8 rounded-lg transition-all duration-300"
                 >
-                  {{ t('nav.projects') }}
+                  View Projects
                 </router-link>
               </div>
             </div>
-            <div class="fade-in">
+            <div class="slide-in-right">
               <div class="relative">
-                <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-96" />
-                <div class="absolute -bottom-6 -right-6 bg-primary-600 w-32 h-32 rounded-lg"></div>
-                <div class="absolute -top-6 -left-6 bg-gray-800 dark:bg-gray-700 w-24 h-24 rounded-lg"></div>
+                <div class="bg-[#111111] border border-[#2d2d2d] rounded-2xl w-full h-96" />
+                <div class="absolute -bottom-6 -right-6 w-32 h-32 rounded-2xl bg-[#1a1a1a] border border-[#2d2d2d]"></div>
+                <div class="absolute -top-6 -left-6 w-24 h-24 rounded-2xl bg-[#1a1a1a] border border-[#2d2d2d]"></div>
               </div>
             </div>
           </div>
           
           <div class="mt-20 text-center">
-            <p class="text-gray-600 dark:text-gray-400 mb-4">{{ t('hero.scroll') }}</p>
+            <p class="text-muted mb-4">Scroll to explore</p>
             <div class="scroll-indicator flex justify-center">
-              <ion-icon name="chevron-down-outline" class="text-3xl animate-bounce"></ion-icon>
+              <ion-icon name="chevron-down-outline" class="text-3xl text-muted animate-bounce"></ion-icon>
             </div>
           </div>
         </div>
       </section>
       
       <!-- About Preview -->
-      <section class="py-20 bg-gray-100 dark:bg-gray-800">
+      <section class="py-20">
         <div class="container mx-auto px-6">
           <div class="text-center mb-16">
-            <h2 class="text-3xl font-bold mb-4">{{ t('about.title') }}</h2>
-            <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            <h2 class="text-3xl font-bold heading-primary mb-4">About Me</h2>
+            <p class="text-muted max-w-2xl mx-auto">
               Get to know me better and discover my skills and experience
             </p>
           </div>
           
           <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div>
-              <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-96" />
+            <div class="glass-effect p-6">
+              <div class="bg-[#111111] border border-[#2d2d2d] rounded-2xl w-full h-96" />
             </div>
-            <div>
-              <h3 class="text-2xl font-bold mb-4">John Doe</h3>
-              <p class="text-gray-600 dark:text-gray-300 mb-6">
-                {{ t('about.bio') }}
+            <div class="glass-effect p-8">
+              <h3 class="text-2xl font-bold heading-secondary mb-4">John Doe</h3>
+              <p class="text-muted mb-6">
+                I'm a passionate software developer with expertise in creating modern web applications. With over 5 years of experience, I specialize in Vue.js, React, and Node.js technologies.
               </p>
               <router-link 
                 to="/about" 
-                class="inline-flex items-center text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-300 font-medium"
+                class="inline-flex items-center text-[#e2e8f0] hover:text-white font-medium"
               >
-                {{ t('nav.about') }} me
+                About me
                 <ion-icon name="arrow-forward-outline" class="ml-2"></ion-icon>
               </router-link>
             </div>
@@ -118,23 +118,23 @@ const projects = ref([
       <section class="py-20">
         <div class="container mx-auto px-6">
           <div class="text-center mb-16">
-            <h2 class="text-3xl font-bold mb-4">{{ t('projects.title') }}</h2>
-            <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            <h2 class="text-3xl font-bold heading-primary mb-4">My Projects</h2>
+            <p class="text-muted max-w-2xl mx-auto">
               Check out some of my recent projects and see what I've been working on
             </p>
           </div>
           
           <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div v-for="project in projects" :key="project.id" class="project-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg transition-all duration-300">
-              <div class="h-48 bg-gray-200 border-2 border-dashed"></div>
-              <div class="p-6">
-                <h3 class="text-xl font-bold mb-2">{{ project.title }}</h3>
-                <p class="text-gray-600 dark:text-gray-300 mb-4">{{ project.description }}</p>
+            <div v-for="project in projects" :key="project.id" class="project-card p-6 hover-lift">
+              <div class="h-48 bg-[#111111] border border-[#2d2d2d] rounded-2xl"></div>
+              <div class="p-4">
+                <h3 class="text-xl font-bold heading-secondary mb-2">{{ project.title }}</h3>
+                <p class="text-muted mb-4">{{ project.description }}</p>
                 <router-link 
                   :to="'/projects/' + project.id" 
-                  class="text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-300 font-medium flex items-center"
+                  class="text-[#e2e8f0] hover:text-white font-medium flex items-center"
                 >
-                  {{ t('projects.view') }}
+                  View Project
                   <ion-icon name="arrow-forward-outline" class="ml-2"></ion-icon>
                 </router-link>
               </div>
@@ -144,9 +144,9 @@ const projects = ref([
           <div class="text-center mt-12">
             <router-link 
               to="/projects" 
-              class="inline-block bg-primary-600 hover:bg-primary-700 text-white font-medium py-3 px-8 rounded-lg transition-colors"
+              class="btn-primary py-3 px-8 rounded-lg transition-all"
             >
-              {{ t('nav.projects') }}
+              View All Projects
             </router-link>
           </div>
         </div>

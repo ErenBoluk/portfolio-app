@@ -1,0 +1,88 @@
+{
+  "nav": {
+    "home": "Ana Sayfa",
+    "about": "Hakkımda",
+    "projects": "Projeler",
+    "services": "Hizmetler",
+    "blog": "Blog",
+    "contact": "İletişim"
+  },
+  "hero": {
+    "title": "Portföyüme Hoş Geldiniz",
+    "subtitle": "Harika dijital deneyimler yaratıyorum",
+    "cta": "İletişime Geçin",
+    "scroll": "Keşfetmek için kaydırın"
+  },
+  "about": {
+    "title": "Hakkımda",
+    "bio": "Modern web uygulamaları oluşturmak konusunda uzmanlaşmış tutkulu bir yazılım geliştiriciyim. 5 yılı aşkın deneyimle Vue.js, React ve Node.js teknolojilerinde uzmanlaşmış durumdayım.",
+    "skillsTitle": "Yeteneklerim",
+    "experienceTitle": "Deneyim",
+    "educationTitle": "Eğitim",
+    "resume": "Özgeçmişi İndir",
+    "years": "Yıllık Deneyim",
+    "projects": "Tamamlanan Projeler",
+    "clients": "Mutlu Müşteriler"
+  },
+  "projects": {
+    "title": "Projelerim",
+    "all": "Tümü",
+    "web": "Web Uygulamaları",
+    "mobile": "Mobil Uygulamalar",
+    "backend": "Arka Uç",
+    "search": "Projelerde ara...",
+    "view": "Projeyi Görüntüle"
+  },
+  "services": {
+    "title": "Hizmetlerim",
+    "web": {
+      "title": "Web Geliştirme",
+      "description": "En yeni teknolojileri kullanarak duyarlı ve modern web siteleri oluşturma."
+    },
+    "mobile": {
+      "title": "Mobil Geliştirme",
+      "description": "Sezgisel kullanıcı arayüzlerine sahip çapraz platform mobil uygulamalar geliştirme."
+    },
+    "ui": {
+      "title": "UI/UX Tasarımı",
+      "description": "Kullanıcı deneyimini artıran güzel ve kullanıcı dostu arayüzler tasarlama."
+    },
+    "consultation": {
+      "title": "Teknoloji Danışmanlığı",
+      "description": "Teknoloji seçimleri ve uygulama stratejileri konusunda uzman tavsiyeler sunma."
+    },
+    "pricing": {
+      "title": "Fiyatlandırma Planları",
+      "basic": "Temel",
+      "pro": "Profesyonel",
+      "enterprise": "Kurumsal"
+    }
+  },
+  "blog": {
+    "title": "Son Blog Yazıları",
+    "read": "Devamını Oku",
+    "search": "Yazılarda ara...",
+    "category": "Kategori",
+    "all": "Tüm Yazılar"
+  },
+  "contact": {
+    "title": "İletişime Geçin",
+    "name": "Adınız",
+    "email": "E-posta Adresiniz",
+    "subject": "Konu",
+    "message": "Mesajınız",
+    "send": "Mesaj Gönder",
+    "info": "İletişim Bilgileri",
+    "address": "123 Geliştirici Caddesi, Teknoloji Şehri",
+    "phone": "+90 (555) 123-4567",
+    "emailLabel": "iletisim@mail.com",
+    "social": "Beni Takip Edin"
+  },
+  "forms": {
+    "validation": {
+      "required": "Bu alan zorunludur",
+      "email": "Lütfen geçerli bir e-posta girin",
+      "minLength": "Minimum {count} karakter gerekli"
+    }
+  }
+}

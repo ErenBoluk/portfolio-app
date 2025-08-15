@@ -64,13 +64,13 @@ const filterPosts = (category: string) => {
 </script>
 
 <template>
-  <div>
+  <div class="dark-gradient min-h-screen textured-bg">
     <Header />
     <main class="pt-24 pb-20">
       <div class="container mx-auto px-6">
         <div class="text-center mb-16">
-          <h1 class="text-4xl font-bold mb-4">{{ t('blog.title') }}</h1>
-          <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+          <h1 class="text-4xl font-bold heading-primary mb-4">Latest Blog Posts</h1>
+          <p class="text-muted max-w-2xl mx-auto">
             Thoughts, stories and ideas about web development and technology
           </p>
         </div>
@@ -81,36 +81,36 @@ const filterPosts = (category: string) => {
             <input 
               v-model="searchQuery"
               type="text" 
-              :placeholder="t('blog.search')" 
-              class="w-full md:w-80 pl-10 pr-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+              placeholder="Search posts..." 
+              class="form-input w-full md:w-80 pl-10 pr-4 py-2"
             >
-            <ion-icon name="search-outline" class="absolute left-3 top-2.5 text-gray-400"></ion-icon>
+            <ion-icon name="search-outline" class="absolute left-3 top-2.5 text-muted"></ion-icon>
           </div>
           
           <div class="flex flex-wrap gap-2">
             <button 
               @click="filterPosts('all')" 
-              :class="['px-4 py-2 rounded-lg transition-colors', activeFilter === 'all' ? 'bg-primary-600 text-white' : 'bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600']"
+              :class="['px-4 py-2 rounded-lg transition-colors', activeFilter === 'all' ? 'btn-primary' : 'btn-secondary']"
             >
-              {{ t('blog.all') }}
+              All Posts
             </button>
             <button 
               @click="filterPosts('Vue.js')" 
-              :class="['px-4 py-2 rounded-lg transition-colors', activeFilter === 'Vue.js' ? 'bg-primary-600 text-white' : 'bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600']"
+              :class="['px-4 py-2 rounded-lg transition-colors', activeFilter === 'Vue.js' ? 'btn-primary' : 'btn-secondary']"
             >
               Vue.js
             </button>
             <button 
               @click="filterPosts('React')" 
-              :class="['px-4 py-2 rounded-lg transition-colors', activeFilter === 'React' ? 'bg-primary-600 text-white' : 'bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600']"
+              :class="['px-4 py-2 rounded-lg transition-colors', activeFilter === 'React' ? 'btn-primary' : 'btn-secondary']"
             >
               React
             </button>
             <button 
               @click="filterPosts('Accessibility')" 
-              :class="['px-4 py-2 rounded-lg transition-colors', activeFilter === 'Accessibility' ? 'bg-primary-600 text-white' : 'bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600']"
+              :class="['px-4 py-2 rounded-lg transition-colors', activeFilter === 'Accessibility' ? 'btn-primary' : 'btn-secondary']"
             >
-              {{ t('blog.category') }}
+              Category
             </button>
           </div>
         </div>
@@ -120,25 +120,25 @@ const filterPosts = (category: string) => {
           <div 
             v-for="post in filteredPosts" 
             :key="post.id" 
-            class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg transition-all duration-300 hover:shadow-xl"
+            class="glass-effect rounded-2xl overflow-hidden hover-lift"
           >
-            <div class="h-48 bg-gray-200 border-2 border-dashed"></div>
+            <div class="h-48 bg-[#111111] border-b border-[#2d2d2d]"></div>
             <div class="p-6">
               <div class="flex justify-between items-center mb-4">
-                <span class="text-xs bg-primary-100 dark:bg-primary-900/30 text-primary-800 dark:text-primary-200 px-2 py-1 rounded">
+                <span class="text-xs bg-[#111111] text-muted px-2 py-1 rounded border border-[#2d2d2d]">
                   {{ post.category }}
                 </span>
-                <span class="text-sm text-gray-500 dark:text-gray-400">{{ post.date }}</span>
+                <span class="text-sm text-muted">{{ post.date }}</span>
               </div>
-              <h3 class="text-xl font-bold mb-3">{{ post.title }}</h3>
-              <p class="text-gray-600 dark:text-gray-300 mb-4">{{ post.excerpt }}</p>
+              <h3 class="text-xl font-bold heading-secondary mb-3">{{ post.title }}</h3>
+              <p class="text-muted mb-4">{{ post.excerpt }}</p>
               <div class="flex justify-between items-center">
-                <span class="text-sm text-gray-500 dark:text-gray-400">{{ post.readTime }}</span>
+                <span class="text-sm text-muted">{{ post.readTime }}</span>
                 <router-link 
                   to="/blog/post/1" 
-                  class="text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-300 font-medium flex items-center"
+                  class="text-[#e2e8f0] hover:text-white font-medium flex items-center"
                 >
-                  {{ t('blog.read') }}
+                  Read More
                   <ion-icon name="arrow-forward-outline" class="ml-2"></ion-icon>
                 </router-link>
               </div>
@@ -149,25 +149,25 @@ const filterPosts = (category: string) => {
         <!-- Pagination -->
         <div class="flex justify-center mt-12">
           <nav class="flex items-center space-x-2">
-            <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary-600 text-white">
+            <button class="w-10 h-10 flex items-center justify-center rounded-lg btn-primary">
               <ion-icon name="chevron-back-outline"></ion-icon>
             </button>
-            <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600">
+            <button class="w-10 h-10 flex items-center justify-center rounded-lg btn-secondary">
               1
             </button>
-            <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600">
+            <button class="w-10 h-10 flex items-center justify-center rounded-lg btn-secondary">
               2
             </button>
-            <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600">
+            <button class="w-10 h-10 flex items-center justify-center rounded-lg btn-secondary">
               3
             </button>
-            <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600">
+            <button class="w-10 h-10 flex items-center justify-center rounded-lg btn-secondary">
               ...
             </button>
-            <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600">
+            <button class="w-10 h-10 flex items-center justify-center rounded-lg btn-secondary">
               10
             </button>
-            <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600">
+            <button class="w-10 h-10 flex items-center justify-center rounded-lg btn-primary">
               <ion-icon name="chevron-forward-outline"></ion-icon>
             </button>
           </nav>
