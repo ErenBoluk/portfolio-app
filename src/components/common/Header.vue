@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const { locale, t } = useI18n()
@@ -9,7 +9,7 @@ const isMobileMenuOpen = ref(false)
 
 const toggleTheme = () => {
   isDark.value = !isDark.value
-  document.body.classList.toggle('dark', isDark.value)
+  document.documentElement.classList.toggle('dark', isDark.value)
   localStorage.setItem('theme', isDark.value ? 'dark' : 'light')
 }
 
@@ -21,6 +21,11 @@ const closeMobileMenu = () => {
   isMobileMenuOpen.value = false
 }
 
+// Watch for theme changes and apply to document
+watch(isDark, (newVal) => {
+  document.documentElement.classList.toggle('dark', newVal)
+})
+
 onMounted(() => {
   // Check for saved theme preference or respect OS preference
   const savedTheme = localStorage.getItem('theme')
@@ -30,7 +35,8 @@ onMounted(() => {
     isDark.value = window.matchMedia('(prefers-color-scheme: dark)').matches
   }
   
-  document.body.classList.toggle('dark', isDark.value)
+  // Apply theme to document element
+  document.documentElement.classList.toggle('dark', isDark.value)
 })
 </script>
 
